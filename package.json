@@ -1,0 +1,36 @@
+{
+  "name": "crud-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/server.js",
+  "scripts": {
+    "start:dev": "tsx server.ts",
+    "start:prod": "node dist/server.js",
+    "build": "tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mkuziv/CRUD-API.git"
+  },
+  "keywords": [
+    "crud-api"
+  ],
+  "author": "mkuziv",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mkuziv/CRUD-API/issues"
+  },
+  "homepage": "https://github.com/mkuziv/CRUD-API#readme",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "fastify": "^5.8.2",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "nodemon": "^3.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
