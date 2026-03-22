@@ -1,4 +1,13 @@
-const products = [
+type Product = {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+  inStock: boolean;
+};
+
+const products: Product[] = [
   {
     id: '1e6f1b2a-3c4d-4f5e-8a9b-123456789001',
     name: 'Smartphone',
