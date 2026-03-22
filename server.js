@@ -92,6 +92,26 @@ fastify.put('/api/products/:productId', async (request, reply) => {
   return reply.code(200).send(product);
 });
 
+fastify.delete('/api/products/:productId', async (request, reply) => {
+  const { productId } = request.params;
+
+  if (!isUuid(productId)) {
+    return reply.code(400).send({ message: 'Invalid productId' });
+  }
+
+  const productIndex = products.findIndex(
+    (product) => product.id === productId,
+  );
+
+  if (productIndex === -1) {
+    return reply.code(404).send({ message: 'Product not found' });
+  }
+
+  products.splice(productIndex, 1);
+
+  return reply.code(204).send();
+});
+
 
 fastify.listen({ port: PORT }).then((address) => {
   console.log(`Server running at ${address}`);
