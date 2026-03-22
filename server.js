@@ -54,6 +54,44 @@ fastify.post('/api/products', async (request, reply) => {
   return reply.code(201).send(product);
 });
 
+fastify.put('/api/products/:productId', async (request, reply) => {
+  const { productId } = request.params;
+
+  if (!isUuid(productId)) {
+    return reply.code(400).send({ message: 'Invalid productId' });
+  }
+  const newProduct = request.body;
+
+  const { name, description, price, category, inStock } = newProduct;
+
+  if (
+    typeof name !== 'string' ||
+    !name.trim() ||
+    typeof description !== 'string' ||
+    !description.trim() ||
+    typeof price !== 'number' ||
+    price <= 0 ||
+    typeof category !== 'string' ||
+    !category.trim() ||
+    typeof inStock !== 'boolean'
+  ) {
+    return reply.code(400).send({ message: 'Invalid product data' });
+  }
+
+  const product = products.find((p) => p.id === productId);
+  if (!product) {
+    return reply.code(404).send({ message: 'Product not found' });
+  }
+
+  product.name = newProduct.name ?? product.name;
+  product.description = newProduct.description ?? product.description;
+  product.price = newProduct.price ?? product.price;
+  product.category = newProduct.category ?? product.category;
+  product.inStock = newProduct.inStock ?? product.inStock;
+
+  return reply.code(200).send(product);
+});
+
 
 fastify.listen({ port: PORT }).then((address) => {
   console.log(`Server running at ${address}`);
