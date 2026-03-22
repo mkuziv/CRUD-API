@@ -8,7 +8,7 @@ const products = [
     inStock: true
   },
   {
-    id: '2a7b3c4d-5e6f-7g8h-9i0j-123456789002',
+    id: '3f29c1a8-8b4d-4e2a-a3f0-1b2c3d4e5f6a',
     name: 'Laptop',
     description: 'High-performance laptop for gaming and work',
     price: 1299.5,
@@ -16,7 +16,7 @@ const products = [
     inStock: false
   },
   {
-    id: '3c8d5e6f-7g8h-9i0j-1a2b-123456789003',
+    id: '7a8b9c0d-1e2f-4a5b-8c9d-0e1f2a3b4c5d',
     name: 'Novel Book',
     description: 'Fiction book with gripping story',
     price: 19.99,
@@ -24,7 +24,7 @@ const products = [
     inStock: true
   },
   {
-    id: '4d9e6f7g-8h9i-0j1a-2b3c-123456789004',
+    id: '5e6f7a8b-9c0d-4e1f-a2b3-6c7d8e9f0a1b',
     name: 'T-Shirt',
     description: 'Comfortable cotton t-shirt',
     price: 25,
@@ -32,7 +32,7 @@ const products = [
     inStock: true
   },
   {
-    id: '5e0f7g8h-9i0j-1a2b-3c4d-123456789005',
+    id: '2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e',
     name: 'Headphones',
     description: 'Wireless over-ear headphones with noise cancellation',
     price: 199.99,
@@ -41,4 +41,4 @@ const products = [
   }
 ];
 
-module.exports = products;
+export default products;

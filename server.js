@@ -1,0 +1,33 @@
+import 'dotenv/config';
+import Fastify from 'fastify';
+import products from './models/products.js';
+import { validate as isUuid } from 'uuid';
+import { randomUUID } from 'crypto';
+
+const PORT = process.env.PORT || 4000;
+
+const fastify = Fastify({ logger: true });
+
+fastify.get('/api/products', async (request, reply) => {
+  return reply.code(200).send(products);
+});
+
+fastify.get('/api/products/:productId', async (request, reply) => {
+  const { productId } = request.params;
+
+  if (!isUuid(productId)) {
+    return reply.code(400).send({ message: 'Invalid productId' });
+  }
+
+  const product = products.find((product) => product.id === productId);
+
+  if (!product) {
+    return reply.code(404).send({ message: 'Product not found' });
+  }
+  return reply.code(200).send(product);
+});
+
+
+fastify.listen({ port: PORT }).then((address) => {
+  console.log(`Server running at ${address}`);
+});
