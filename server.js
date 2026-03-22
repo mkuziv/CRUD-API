@@ -27,6 +27,33 @@ fastify.get('/api/products/:productId', async (request, reply) => {
   return reply.code(200).send(product);
 });
 
+fastify.post('/api/products', async (request, reply) => {
+  const { name, description, price, category, inStock } = request.body;
+  if (
+    typeof name !== 'string' ||
+    !name.trim() ||
+    typeof description !== 'string' ||
+    !description.trim() ||
+    typeof price !== 'number' ||
+    price <= 0 ||
+    typeof category !== 'string' ||
+    !category.trim() ||
+    typeof inStock !== 'boolean'
+  ) {
+    return reply.code(400).send({ message: 'Invalid product data' });
+  }
+  const product = {
+    id: randomUUID(),
+    name,
+    description,
+    price,
+    category,
+    inStock,
+  };
+  products.push(product);
+  return reply.code(201).send(product);
+});
+
 
 fastify.listen({ port: PORT }).then((address) => {
   console.log(`Server running at ${address}`);
