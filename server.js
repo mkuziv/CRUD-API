@@ -112,6 +112,14 @@ fastify.delete('/api/products/:productId', async (request, reply) => {
   return reply.code(204).send();
 });
 
+fastify.setNotFoundHandler((request, reply) => {
+  reply.code(404).send({ message: 'Route not found' });
+});
+
+fastify.setErrorHandler((error, request, reply) => {
+  console.error(error);
+  reply.code(500).send({ message: 'Internal server error' });
+});
 
 fastify.listen({ port: PORT }).then((address) => {
   console.log(`Server running at ${address}`);
